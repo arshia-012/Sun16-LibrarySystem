@@ -1,8 +1,8 @@
 package bcu.sun16.librarysystem.model;
-
+import bcu.sun16.librarysystem.main.LibraryException;
 import java.time.LocalDate;
 
-import bcu.sun16.librarysystem.main.LibraryException;
+
 
 public class Book {
     
@@ -66,17 +66,29 @@ public class Book {
     }
     
     public String getStatus() {
-        // TODO: implementation here
-        return null;
+        if(isOnLoan()) {
+        	return "On loan";
+        }
+        else {
+        	return "Available";
+        }
+        
     }
 
     public LocalDate getDueDate() {
-        // TODO: implementation here
+        if (isOnLoan()) {
+            return loan.getDueDate();
+        }
         return null;
     }
-    
     public void setDueDate(LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+        
+         if (!isOnLoan()) {
+        	 throw new LibraryException(
+        			 "The books is not on loan");
+         }
+        
+        loan.setDueDate(dueDate);
     }
 
     public Loan getLoan() {

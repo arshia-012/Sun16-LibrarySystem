@@ -47,19 +47,26 @@ public class Loan {
     	
     }
     public void setStartDate(LocalDate startDate) {
-    	this .startDate = startDate;
+    	this.startDate = startDate;
     }
-    
+    public LocalDate getDueDate() {
+    	return dueDate;
+    }
     public void setDueDate(LocalDate dueDate) {
     	this.dueDate = dueDate;
     	
     }
-    public boolean isResturned() {
+    
+    
+    public boolean isReturned() {
     	return returned;
     	
     }
     public void setReturned(boolean returned) {
     	this.returned = returned;
+    }
+    public void setPatron(Patron patron) {
+        this.patron = patron;
     }
 }
  
