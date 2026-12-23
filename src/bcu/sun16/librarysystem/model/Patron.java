@@ -15,20 +15,67 @@ public class Patron {
     
     // TODO: implement constructor here
     
-    public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+    public void borrowBook(Book book, LocalDate dueDate)
+            throws LibraryException {
+
+        Loan loan = new Loan(this, book,
+                LocalDate.now(), dueDate);
+
+        borrowBook(loan);
     }
 
-    public void renewBook(Book book, LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+    public void borrowBook(Loan loan)
+            throws LibraryException {
+
+        Book book = loan.getBook();
+
+        if (loan.getPatron() != this || loan.isReturned()) {
+            throw new LibraryException("Invalid loan.");
+        }
+
+        if (book.isOnLoan()) {
+            throw new LibraryException(
+                    "The book is already on loan.");
+        }
+
+        book.setLoan(loan);
+
+        addBook(book);
+    }
+    public void renewBook(Book book, LocalDate dueDate)
+            throws LibraryException {
+
+        if (!book.isOnLoan()
+                || book.getLoan().getPatron() != this) {
+
+            throw new LibraryException(
+                    "The book is not on loan to this patron.");
+        }
+
+        book.setDueDate(dueDate);
     }
 
-    public void returnBook(Book book) throws LibraryException {
-        // TODO: implementation here
+    public void returnBook(Book book)
+            throws LibraryException {
+
+        if (!book.isOnLoan()
+                || book.getLoan().getPatron() != this) {
+
+            throw new LibraryException(
+                    "The book is not on loan to this patron.");
+        }
+
+        book.getLoan().setReturned(true);
+
+        books.remove(book);
+
+        book.returnToLibrary();
     }
     
     public void addBook(Book book) {
-        // TODO: implementation here
+        if (!books.contains(book)) {
+            books.add(book);
+        }
     }
 }
  
