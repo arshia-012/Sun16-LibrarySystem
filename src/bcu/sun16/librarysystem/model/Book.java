@@ -83,10 +83,10 @@ public class Book {
     }
     public void setDueDate(LocalDate dueDate) throws LibraryException {
         
-         if (!isOnLoan()) {
-        	 throw new LibraryException(
-        			 "The books is not on loan");
-         }
+    	if (!isOnLoan()) {
+       	 throw new LibraryException(
+       			 "The books is not on loan");
+        }
         
         loan.setDueDate(dueDate);
     }
