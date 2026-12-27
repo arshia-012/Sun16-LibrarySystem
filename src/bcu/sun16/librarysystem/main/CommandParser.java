@@ -1,6 +1,7 @@
 package bcu.sun16.librarysystem.main;
 
 import java.io.BufferedReader;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.*;
@@ -10,6 +11,11 @@ import bcu.sun16.librarysystem.commands.Command;
 import bcu.sun16.librarysystem.commands.Help;
 import bcu.sun16.librarysystem.commands.ListBooks;
 import bcu.sun16.librarysystem.commands.LoadGUI;
+import bcu.sun16.librarysystem.commands.RenewBook;
+import bcu.sun16.librarysystem.commands.BorrowBook;
+import bcu.sun16.librarysystem.commands.ReturnBook;
+
+
 
 public class CommandParser {
     
@@ -54,11 +60,11 @@ public class CommandParser {
                 int bookID = Integer.parseInt(parts[2]);
 
                 if (cmd.equals("borrow")) {
-                    
+                    return new BorrowBook(patronID, bookID);
                 } else if (cmd.equals("renew")) {
-                    
+                	return new RenewBook(patronID, bookID);
                 } else if (cmd.equals("return")) {
-                    
+                    return new ReturnBook(patronID,bookID);
                 }
             }
         } catch (NumberFormatException ex) {

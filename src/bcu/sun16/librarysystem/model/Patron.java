@@ -13,10 +13,30 @@ public class Patron {
     private String phone;
     private final List<Book> books = new ArrayList<>();
     
-    // TODO: implement constructor here
+    private static final int MAX_BORROWED_BOOKS = 2;
+    
+    public void checkCanborrow(Book book) throws LibraryException{
+    	if (isDeleted()) {
+    		throw new LibraryException("This patron has been deleted!");
+    	}
+    	
+    	if (book.isDeleted()) {
+    		throw new LibraryException("This book has been deleted!");
+    	}
+    	
+    	if(book.isOnLoan()) {
+    		throw new LibraryException("The book is already on loan!");
+    		
+    	}
+    	
+    	if (books.size() >= MAX_BORROWED_BOOKS) {
+    		throw new LibraryException("A patron can borrow a maximum of two books.");
+    	}
+    }
     
     public void borrowBook(Book book, LocalDate dueDate)
             throws LibraryException {
+    	checkCanborrow(book);
 
         Loan loan = new Loan(this, book,
                 LocalDate.now(), dueDate);
@@ -32,6 +52,11 @@ public class Patron {
         if (loan.getPatron() != this || loan.isReturned()) {
             throw new LibraryException("Invalid loan.");
         }
+        
+        checkCanborrow(book);
+        book.setLoan(loan);
+        addBook(book);
+        addLoanToHistory(loan);
 
         if (book.isOnLoan()) {
             throw new LibraryException(

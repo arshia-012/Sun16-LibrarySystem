@@ -25,6 +25,8 @@ public class BorrowBook implements Command {
 
         Patron patron = library.getPatronByID(patronId);
         Book book = library.getBookByID(bookId);
+        
+        patron.checkCanborrow(book);
 
         int maxId = 0;
 
