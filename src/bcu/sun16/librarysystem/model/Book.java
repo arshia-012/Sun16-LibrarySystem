@@ -1,8 +1,7 @@
 package bcu.sun16.librarysystem.model;
 
-import java.time.LocalDate;
-
 import bcu.sun16.librarysystem.main.LibraryException;
+import java.time.LocalDate;
 
 public class Book {
     
