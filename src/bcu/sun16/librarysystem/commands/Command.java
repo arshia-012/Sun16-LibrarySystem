@@ -1,9 +1,9 @@
 package bcu.sun16.librarysystem.commands;
 
-import java.time.LocalDate;
-
 import bcu.sun16.librarysystem.main.LibraryException;
 import bcu.sun16.librarysystem.model.Library;
+
+import java.time.LocalDate;
 
 public interface Command {
 
@@ -14,6 +14,8 @@ public interface Command {
             + "\taddpatron                       add a new patron\n"
             + "\tshowbook                        show book details\n"
             + "\tshowpatron                      show patron details\n"
+            + "\tdeletepatron                    delete a patron (must have no books on loan)\n"
+            + "\tloanhistory                     show a patron's loan history\n"
             + "\tborrow                          borrow a book\n"
             + "\trenew                           renew a book\n"
             + "\treturn                          return a book\n"
