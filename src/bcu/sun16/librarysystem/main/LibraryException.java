@@ -1,4 +1,4 @@
-package bcu.sun16.librarysystem.main;
+package bcu.cmp5332.librarysystem.main;
 
 /**
  * LibraryException extends {@link Exception} class and is a custom exception

@@ -1,15 +1,19 @@
-package bcu.sun16.librarysystem.main;
+package bcu.cmp5332.librarysystem.main;
 
+import bcu.cmp5332.librarysystem.commands.LoadGUI;
+import bcu.cmp5332.librarysystem.commands.ListBooks;
+import bcu.cmp5332.librarysystem.commands.AddBook;
+import bcu.cmp5332.librarysystem.commands.Command;
+import bcu.cmp5332.librarysystem.commands.Help;
+import bcu.cmp5332.librarysystem.commands.AddPatron;
+import bcu.cmp5332.librarysystem.commands.ListPatrons;
+import bcu.cmp5332.librarysystem.commands.ShowPatron;
+import bcu.cmp5332.librarysystem.commands.DeletePatron;
+import bcu.cmp5332.librarysystem.commands.ShowLoanHistory;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.*;
-
-import bcu.sun16.librarysystem.commands.AddBook;
-import bcu.sun16.librarysystem.commands.Command;
-import bcu.sun16.librarysystem.commands.Help;
-import bcu.sun16.librarysystem.commands.ListBooks;
-import bcu.sun16.librarysystem.commands.LoadGUI;
 
 public class CommandParser {
     
@@ -30,14 +34,22 @@ public class CommandParser {
                 
                 return new AddBook(title, author, publicationYear);
             } else if (cmd.equals("addpatron")) {
-                
+                BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+                System.out.print("Name: ");
+                String name = br.readLine();
+                System.out.print("Phone: ");
+                String phone = br.readLine();
+                System.out.print("Email (optional): ");
+                String email = br.readLine();
+
+                return new AddPatron(name, phone, email);
             } else if (cmd.equals("loadgui")) {
                 return new LoadGUI();
             } else if (parts.length == 1) {
                 if (line.equals("listbooks")) {
                     return new ListBooks();
                 } else if (line.equals("listpatrons")) {
-                     
+                    return new ListPatrons();
                 } else if (line.equals("help")) {
                     return new Help();
                 }
@@ -47,7 +59,11 @@ public class CommandParser {
                 if (cmd.equals("showbook")) {
                     
                 } else if (cmd.equals("showpatron")) {
-                    
+                    return new ShowPatron(id);
+                } else if (cmd.equals("deletepatron")) {
+                    return new DeletePatron(id);
+                } else if (cmd.equals("loanhistory")) {
+                    return new ShowLoanHistory(id);
                 }
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);
