@@ -10,14 +10,22 @@ public class Book {
     private String title;
     private String author;
     private String publicationYear;
+    private String publisher;
+    private boolean deleted;
 
     private Loan loan;
-
+    
+    
     public Book(int id, String title, String author, String publicationYear) {
+    	this(id, title, author, publicationYear, "Unknown");
+    }
+
+    public Book(int id, String title, String author, String publicationYear, String publisher) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.publicationYear = publicationYear;
+        this.publisher = publisher;
     }
 
     public int getId() {
@@ -35,6 +43,14 @@ public class Book {
     public void setTitle(String title) {
         this.title = title;
     }
+     
+    public String getPublisher() {
+    	return publisher;
+    }
+    
+    public void setPublisher(String publisher) {
+    	this.publisher = publisher;
+    }
     
     public String getAuthor() {
         return author;
@@ -51,14 +67,24 @@ public class Book {
     public void setPublicationYear(String publicationYear) {
         this.publicationYear = publicationYear;
     }
+    
+    public boolean isDeleted() {
+    	return deleted;
+    }
+    
+    public void setDeleted(boolean deleted) {
+    	this.deleted = deleted;
+    }
 	
     public String getDetailsShort() {
         return "Book #" + id + " - " + title;
     }
 
     public String getDetailsLong() {
-        // TODO: implementation here
-        return null;
+    	return "Book ID: " + id + "\nTitle: " + title
+        		+ "\nAuthor: " + author + "\nPublication Year: " 
+        		+ publicationYear + "\nPublisher: " + publisher
+        		+ "\nStatus: " + getStatus(); 
     }
     
     public boolean isOnLoan() {
@@ -66,17 +92,27 @@ public class Book {
     }
     
     public String getStatus() {
-        // TODO: implementation here
-        return null;
+    	if (isOnLoan()) {
+    		return "This Book is on loan.";
+    	} else {
+    		return "This Book is available";
+    	}
     }
 
     public LocalDate getDueDate() {
-        // TODO: implementation here
-        return null;
+    	 if (loan != null) {
+         	return loan.getDueDate();
+         } else {
+         	return null;
+         }
     }
     
     public void setDueDate(LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+    	if (loan != null) {
+        	loan.setDueDate(dueDate);
+        } else {
+        	throw new LibraryException("Book is not currently on loan.");
+        }
     }
 
     public Loan getLoan() {
