@@ -13,6 +13,7 @@ import javax.swing.UIManager;
 
 import bcu.sun16.librarysystem.model.Book;
 import bcu.sun16.librarysystem.model.Library;
+import bcu.sun16.librarysystem.model.Patron;
 
 public class MainWindow extends JFrame implements ActionListener {
 
@@ -148,10 +149,10 @@ public class MainWindow extends JFrame implements ActionListener {
         } else if(ae.getSource() == booksRenew) {
         	LoanDialogs.renew(this);
         }else if (ae.getSource() == memView) {
-            
+            displayPatrons();
             
         } else if (ae.getSource() == memAdd) {
-            
+        	new AddPatronWindow(this);
             
         } else if (ae.getSource() == memDel) {
             
@@ -175,10 +176,41 @@ public class MainWindow extends JFrame implements ActionListener {
 
         JTable table = new JTable(data, columns);
         table.setDefaultEditor(Object.class, null);
-        LoanDialogs.attachPatronPopup(this, table, patronsList);
         LoanDialogs.attachBookPopup(this, table, booksList);
         this.getContentPane().removeAll();
         this.getContentPane().add(new JScrollPane(table));
         this.revalidate();
-    }	
+    }
+    public void displayPatrons() {
+
+        List<Patron> patronsList = library.getActivePatrons();
+
+        String[] columns = {
+            "ID", "Name", "Phone", "Email", "Books on loan"
+        };
+
+        Object[][] data = new Object[patronsList.size()][5];
+
+        for (int i = 0; i < patronsList.size(); i++) {
+
+            Patron patron = patronsList.get(i);
+
+            data[i][0] = patron.getId();
+            data[i][1] = patron.getName();
+            data[i][2] = patron.getPhone();
+            data[i][3] = patron.getEmail();
+            data[i][4] = patron.getBooks().size();
+        }
+
+        JTable table = new JTable(data, columns);
+
+        table.setDefaultEditor(Object.class, null);
+
+        LoanDialogs.attachPatronPopup(this, table, patronsList);
+
+        this.getContentPane().removeAll();
+        this.getContentPane().add(new JScrollPane(table));
+        this.revalidate();
+        this.repaint();
+    }
 }

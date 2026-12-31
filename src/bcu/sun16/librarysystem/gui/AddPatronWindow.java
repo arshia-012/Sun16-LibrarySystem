@@ -3,6 +3,7 @@ package bcu.sun16.librarysystem.gui;
 import bcu.sun16.librarysystem.commands.AddPatron;
 import bcu.sun16.librarysystem.commands.Command;
 import bcu.sun16.librarysystem.main.LibraryException;
+
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -17,13 +18,11 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 
-/**
- * Popup form for adding a new patron (Menu -> Patrons -> Add).
- * It uses the AddPatron command, like the console version.
- */
-public class AddPatronWindow extends JFrame implements ActionListener {
+public class AddPatronWindow extends JFrame
+        implements ActionListener {
 
     private MainWindow mw;
+
     private JTextField nameText = new JTextField();
     private JTextField phoneText = new JTextField();
     private JTextField emailText = new JTextField();
@@ -39,25 +38,29 @@ public class AddPatronWindow extends JFrame implements ActionListener {
     private void initialize() {
 
         try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            UIManager.setLookAndFeel(
+                    UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ex) {
-
         }
 
         setTitle("Add a New Patron");
-
         setSize(320, 200);
+
         JPanel topPanel = new JPanel();
         topPanel.setLayout(new GridLayout(3, 2));
+
         topPanel.add(new JLabel("Name : "));
         topPanel.add(nameText);
+
         topPanel.add(new JLabel("Phone : "));
         topPanel.add(phoneText);
+
         topPanel.add(new JLabel("Email : "));
         topPanel.add(emailText);
 
         JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(new GridLayout(1, 3));
+
         bottomPanel.add(new JLabel("     "));
         bottomPanel.add(addBtn);
         bottomPanel.add(cancelBtn);
@@ -65,31 +68,50 @@ public class AddPatronWindow extends JFrame implements ActionListener {
         addBtn.addActionListener(this);
         cancelBtn.addActionListener(this);
 
-        this.getContentPane().add(topPanel, BorderLayout.CENTER);
-        this.getContentPane().add(bottomPanel, BorderLayout.SOUTH);
-        setLocationRelativeTo(mw);
+        this.getContentPane().add(
+                topPanel, BorderLayout.CENTER);
 
+        this.getContentPane().add(
+                bottomPanel, BorderLayout.SOUTH);
+
+        setLocationRelativeTo(mw);
         setVisible(true);
     }
 
     @Override
     public void actionPerformed(ActionEvent ae) {
+
         if (ae.getSource() == addBtn) {
+
             addPatron();
+
         } else if (ae.getSource() == cancelBtn) {
+
             this.setVisible(false);
         }
     }
 
     private void addPatron() {
+
         try {
-            Command addPatron = new AddPatron(nameText.getText(), phoneText.getText(), emailText.getText());
-            addPatron.execute(mw.getLibrary(), LocalDate.now());
-            // refresh the patrons table and close this window
+
+            Command addPatron = new AddPatron(
+                    nameText.getText(),
+                    phoneText.getText(),
+                    emailText.getText());
+
+            addPatron.execute(
+                    mw.getLibrary(), LocalDate.now());
+
             mw.displayPatrons();
+
             this.setVisible(false);
+
         } catch (LibraryException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+
+            JOptionPane.showMessageDialog(
+                    this, ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 }
